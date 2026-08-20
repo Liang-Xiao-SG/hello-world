@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World · Liang-Xiao-SG</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --card: #161b22;
+      --border: #30363d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 0;
+    }
+    code {
+      font-family: "SF Mono", Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92rem;
+    }
+    .output {
+      color: #7ee787;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .links a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      .container { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Hello World</span>
+    <h1>👋 Hello, World!</h1>
+    <p class="tagline">
+      A minimal demo project — pushed to GitHub via Claude Code powered by the MiniMax API.
+    </p>
+
+    <div class="card">
+      <strong>Run it</strong>
+      <pre><code>$ python3 hello.py</code></pre>
+    </div>
+
+    <div class="card">
+      <strong>Output</strong>
+      <pre><code class="output">Hello, World!</code></pre>
+    </div>
+
+    <div class="card">
+      <strong>What it does</strong>
+      <p>A tiny Python script that prints a greeting. Nothing more, nothing less — just enough to prove the full pipeline works:</p>
+      <ul>
+        <li>Claude Code installed locally</li>
+        <li>MiniMax API key wired through <code>ANTHROPIC_BASE_URL</code></li>
+        <li>MiniMax MCP server running</li>
+        <li>GitHub repository created and pushed to</li>
+        <li>GitHub Actions CI running on every commit</li>
+        <li>GitHub Pages serving this page</li>
+      </ul>
+    </div>
+
+    <div class="card links">
+      <strong>Links</strong><br />
+      <a href="https://github.com/Liang-Xiao-SG/hello-world">📦 Repository</a>
+      <a href="https://github.com/Liang-Xiao-SG/hello-world/actions">⚙️ Actions</a>
+      <a href="https://github.com/Liang-Xiao-SG">👤 GitHub</a>
+    </div>
+
+    <footer>
+      Built with Claude Code · Powered by MiniMax M3 · Deployed on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
