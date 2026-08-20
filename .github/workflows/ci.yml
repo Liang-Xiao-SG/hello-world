@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint & Run
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Show environment
+        run: |
+          python --version
+          which python
+
+      - name: Syntax check
+        run: python -m py_compile hello.py
+
+      - name: Run hello.py
+        run: python hello.py
+
+      - name: Verify output
+        run: |
+          output=$(python hello.py)
+          echo "Captured output: $output"
+          if [ "$output" != "Hello, World!" ]; then
+            echo "::error::Expected 'Hello, World!' but got '$output'"
+            exit 1
+          fi
+          echo "✅ Output matches expected"
+
+      - name: Check required files exist
+        run: |
+          test -f README.md || (echo "README.md missing" && exit 1)
+          test -f LICENSE  || (echo "LICENSE missing"  && exit 1)
+          test -f hello.py  || (echo "hello.py missing"  && exit 1)
+          test -f index.html || (echo "index.html missing" && exit 1)
+          echo "✅ All required files present"
